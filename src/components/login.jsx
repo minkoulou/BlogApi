@@ -9,6 +9,7 @@ import {
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Link } from "react-router-dom";
+import StarBurst from "@/components/bg-anim"
 
 export function Login({
   className,
@@ -17,10 +18,14 @@ export function Login({
   return (
     <form className={cn("flex flex-col gap-6", className)} {...props}>
 
-      <FieldGroup className="max-w-xl m-auto  flex justify-center items-center bg-blue-300 p-4 translate-y-[10%] rounded-2xl">
+    <div className="absolute inset-0 -z-10 rounded-2xl overflow-hidden">
+    <StarBurst color="#a855f7" starCount={20} speed={10} />
+  </div>
+
+      <FieldGroup className="max-w-xl m-auto  flex justify-center items-center p-4 bg-blue-400/10 translate-y-[60%] rounded-2xl shadow-xs shadow-blue-400">
 
         <div className="flex flex-col items-center gap-1 text-center">
-          <h1 className="text-2xl font-bold">Sign in</h1>
+          <h1 className="text-2xl font-bold text-blue-100">connection</h1>
 
         </div>
 
@@ -46,7 +51,7 @@ export function Login({
           <Button type="submit">Se connecter</Button>
             </Field>
         <FieldSeparator>
-           vous n'avez pas de compte : <Link to={"/"} className="text-blue-400 underline">Creer un nouveau compte</Link>
+           vous n'avez pas de compte : <Link to={"/"} className="text-blue-500 underline">Creer un nouveau compte</Link>
         </FieldSeparator>
         <Field>
         </Field>

@@ -1,6 +1,7 @@
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
-import { Link } from "react-router-dom"
+import { Link, Navigate, useNavigate } from "react-router-dom"
+import { useState } from "react"
 import {
   Field,
   FieldDescription,
@@ -8,35 +9,95 @@ import {
   FieldLabel,
   FieldSeparator,
 } from "@/components/ui/field"
+import StarBurst from "@/components/bg-anim"
+
+
+
+// Backend : https://blog-backend-3nrb.onrender.com
+
 import { Input } from "@/components/ui/input"
+import axios from "axios"
 
 export function Signup({
   className,
   ...props
 }) {
+
+  const Navigate=useNavigate()
+  
+  const [Email,setEmail]=useState("")
+  const [nom,setNom]=useState("")
+  const [password,setPassword]=useState("")
+
+  const hanlerMail = (e)=>{
+        setEmail(e.target.value)
+        console.log(e.target.value)
+  }
+
+  const hanlerNom = (e)=>{
+        setNom(e.target.value)
+        console.log(e.target.value)
+  }
+
+  const handlerPassword=(e)=>{
+        setPassword(e.target.value)
+        console.log(e.target.value)
+  }
+  const data={
+    name:nom,
+    password:password,
+    email:Email
+  }
+
+  const handlerSubmit= async (e)=>{    
+      try {
+            e.preventDefault()
+        const res= await axios.post('https://blog-backend-3nrb.onrender.com/auth/signup',data)
+        console.log(res.data)
+        setTimeout(() => {
+          Navigate("/login")
+        }, 1000);
+        
+   
+      } catch (error) {
+        console.log(error)
+      }
+  }
+
+
   return (
-    <form className={cn("flex flex-col gap-6", className)} {...props}>
-      <FieldGroup className="max-w-xl m-auto bg-blue-300 p-4 translate-y-[10%] rounded-2xl">
+    <form className={cn("flex flex-col gap-6", className)} {...props}  onSubmit={handlerSubmit}>
+
+      <div className="absolute inset-0 -z-10  overflow-hidden">
+          <StarBurst color="#a855f7" starCount={20} speed={10} />
+        </div>
+
+      <FieldGroup className="max-w-xl m-auto bg-blue-300/10 p-4 translate-y-[30%] rounded-2xl">
         <div className="flex flex-col items-center gap-1 text-center">
-          <h1 className="text-2xl font-bold">Create your account</h1>
+          <h1 className="text-2xl font-bold text-white">Create your account</h1>
 
         </div>
         <Field>
-          <FieldLabel htmlFor="name">Full Name</FieldLabel>
+          <FieldLabel htmlFor="name" className="text-white">Name</FieldLabel>
           <Input
             id="name"
             type="text"
             placeholder="John Doe"
             required
-            className="bg-background" />
+            value={nom}
+            className="bg-background" 
+            onChange={hanlerNom}
+            />
         </Field>
         <Field>
-          <FieldLabel htmlFor="email">Email</FieldLabel>
+          <FieldLabel htmlFor="email" className="text-white">Email</FieldLabel>
           <Input
             id="email"
             type="email"
             placeholder="m@example.com"
             required
+            value={Email}
+            onChange={hanlerMail}
             className="bg-background" />
           <FieldDescription>
             We&apos;ll use this to contact you. We will not share your email
@@ -44,19 +105,21 @@ export function Signup({
           </FieldDescription>
         </Field>
         <Field>
-          <FieldLabel htmlFor="password">Password</FieldLabel>
-          <Input id="password" type="password" required className="bg-background" />
+          <FieldLabel htmlFor="password" className="text-white">Password</FieldLabel>
+          <Input id="password" 
+                 type="password" 
+                 required
+                 value={password}
+                 onChange={handlerPassword}
+                 className="bg-background"
+                  />
           <FieldDescription>
             Must be at least 8 characters long.
           </FieldDescription>
         </Field>
+       
         <Field>
-          <FieldLabel htmlFor="confirm-password">Confirm Password</FieldLabel>
-          <Input id="confirm-password" type="password" required className="bg-background" />
-          <FieldDescription>Please confirm your password.</FieldDescription>
-        </Field>
-        <Field>
-          <Button type="submit">Create Account</Button>
+          <Button>Create Account</Button>
         </Field>
         <FieldSeparator>Or continue with</FieldSeparator>
         <Field>
